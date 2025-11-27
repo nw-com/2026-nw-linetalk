@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>一對一語音通話</title>
+    <link rel="preconnect" href="https://www.gstatic.com" />
+    <link rel="preconnect" href="https://www.googleapis.com" />
+    <style>
+      :root { color-scheme: light dark }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; margin: 0; padding: 24px; display: grid; place-items: start; gap: 20px; background: #0f0f13; color: #e6e6e6 }
+      h1 { font-size: 20px; margin: 0 0 8px }
+      .card { background: #16161d; border: 1px solid #2a2a36; border-radius: 12px; padding: 16px; max-width: 680px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,.25) }
+      .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+      .row + .row { margin-top: 12px }
+      input[type=text] { flex: 1; min-width: 220px; background: #0f0f13; border: 1px solid #2a2a36; border-radius: 10px; padding: 10px 12px; color: inherit; outline: none }
+      button { background: #4f46e5; border: none; color: #fff; padding: 10px 14px; border-radius: 10px; cursor: pointer }
+      button.secondary { background: #334155 }
+      button.danger { background: #dc2626 }
+      .hint { font-size: 12px; color: #9aa2b1 }
+      .audio { display: grid; gap: 10px }
+      .idline { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background: #0b0b0e; border: 1px dashed #394150; border-radius: 10px; padding: 10px 12px; word-break: break-all }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>即時一對一語音通話</h1>
+      <div class="row">
+        <input id="callId" type="text" placeholder="輸入或生成通話ID" />
+        <button id="generateId">生成ID</button>
+        <button id="copyId" class="secondary">複製ID</button>
+      </div>
+      <div class="row">
+        <button id="startCall">開始呼叫</button>
+        <button id="answerCall" class="secondary">接聽</button>
+        <button id="hangup" class="danger">掛斷</button>
+      </div>
+      <div class="row">
+        <div class="hint">分享同一個通話ID給對方，一方開始呼叫，另一方按接聽。</div>
+      </div>
+      <div class="row">
+        <div id="idPreview" class="idline"></div>
+      </div>
+      <div class="audio">
+        <audio id="localAudio" autoplay muted></audio>
+        <audio id="remoteAudio" autoplay></audio>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="main.js" type="module"></script>
+  </body>
+</html>

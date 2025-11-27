@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidSdp(desc) {
+      return desc is map &&
+        desc.keys().hasOnly(['type', 'sdp']) &&
+        desc.type is string && desc.sdp is string &&
+        (desc.type == 'offer' || desc.type == 'answer');
+    }
+
+    function isValidCandidate(c) {
+      return c is map &&
+        c.candidate is string &&
+        c.keys().hasOnly(['candidate', 'sdpMid', 'sdpMLineIndex', 'usernameFragment']);
+    }
+
+    match /calls/{callId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['offer']) &&
+                    isValidSdp(request.resource.data.offer);
+      allow update: if request.resource.data.keys().hasOnly(['offer','answer']) &&
+                    isValidSdp(request.resource.data.offer) &&
+                    isValidSdp(request.resource.data.answer);
+      allow delete: if true;
+
+      match /offerCandidates/{docId} {
+        allow read, create, delete: if isValidCandidate(request.resource.data);
+      }
+      match /answerCandidates/{docId} {
+        allow read, create, delete: if isValidCandidate(request.resource.data);
+      }
+    }
+  }
+}
